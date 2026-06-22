@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ritul — Developer & Designer</title>
+  <meta name="description" content="Ritul is a Computer Science student at VIT Chennai building full-stack apps, embedded systems, and creative experiences." />
+  <meta property="og:title" content="Ritul — Developer & Designer" />
+  <meta property="og:description" content="CS student at VIT Chennai. Full-stack developer, embedded systems builder, artist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #FAFAF8;
+      --bg-subtle: #F3F2EE;
+      --bg-card:   #FFFFFF;
+      --ink:       #111110;
+      --ink-2:     #4A4A46;
+      --ink-3:     #9A9A94;
+      --accent:    #1B4FD8;
+      --accent-bg: #EEF2FD;
+      --border:    #E4E3DE;
+      --border-strong: #C8C7C1;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 56px;
+      background: rgba(250,250,248,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-link {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      text-decoration: none;
+      border-radius: var(--r-sm);
+      transition: all 0.15s;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--bg-subtle); }
+    .nav-cta {
+      margin-left: 0.5rem;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--ink);
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 0; }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px; height: 1px;
+      background: var(--accent);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding-top: 8rem;
+      padding-bottom: 5rem;
+    }
+    .hero-inner { position: relative; }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-eyebrow::before {
+      content:'';
+      display:inline-block;
+      width:6px; height:6px;
+      border-radius:50%;
+      background: var(--accent);
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 6rem);
+      font-weight: 400;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .hero-name-underline {
+      display: block;
+      height: 3px;
+      background: var(--accent);
+      width: 0;
+      border-radius: 2px;
+      margin-top: 6px;
+      animation: drawLine 0.7s cubic-bezier(.4,0,.2,1) 0.5s forwards;
+    }
+    @keyframes drawLine {
+      to { width: 100%; }
+    }
+    .hero-role {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-2);
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+    .hero-bio {
+      max-width: 520px;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 2.25rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.4rem;
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.82; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.4rem;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: var(--ink-2); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      margin-top: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg-subtle); padding: 4rem 0; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-group {}
+    .skill-group-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.75rem;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .skill-tag {
+      padding: 0.3rem 0.7rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: all 0.15s;
+    }
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .skill-tag.featured {
+      background: var(--accent-bg);
+      border-color: rgba(27,79,216,0.25);
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 2rem;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .project-card:hover { border-color: var(--border-strong); box-shadow: 0 8px 32px rgba(0,0,0,0.07); transform: translateY(-2px); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .project-links {
+      display: flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--r-sm);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .project-link.live {
+      background: var(--ink);
+      color: #fff;
+    }
+    .project-link.live:hover { opacity: 0.8; }
+    .project-link.source {
+      background: var(--bg-subtle);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+    .project-link.source:hover { border-color: var(--ink-2); color: var(--ink); }
+    .project-date {
+      font-size: 0.73rem;
+      color: var(--ink-3);
+      margin-bottom: 0.75rem;
+    }
+    .project-desc {
+      color: var(--ink-2);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+    .project-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .project-highlights li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .project-highlights li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tech-tag {
+      padding: 0.2rem 0.55rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* Paletto featured card */
+    .project-card.featured-project {
+      border-color: rgba(27,79,216,0.2);
+      background: linear-gradient(135deg, #fff 0%, #f5f7fe 100%);
+    }
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--accent-bg);
+      border: 1px solid rgba(27,79,216,0.2);
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-left {}
+    .timeline-period {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.03em;
+    }
+    .timeline-org {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .timeline-right {}
+    .timeline-role {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.1rem;
+    }
+    .timeline-loc {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      margin-bottom: 0.75rem;
+    }
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .timeline-bullets li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .timeline-bullets li::before {
+      content: '·';
+      color: var(--accent);
+      font-size: 1.2rem;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--bg-subtle); padding: 4rem 0; }
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .edu-school {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 0.5rem;
+    }
+    .edu-meta {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      line-height: 1.7;
+    }
+    .edu-gpa {
+      text-align: right;
+    }
+    .gpa-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .gpa-label {
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .coursework-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 1rem;
+    }
+    .course-tag {
+      padding: 0.25rem 0.65rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: 0.72rem;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    /* ── ABOUT / INTERESTS ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 1.5rem;
+    }
+    .about-card-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.85rem;
+    }
+    .about-card p { font-size: 0.88rem; color: var(--ink-2); line-height: 1.7; }
+    .interest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .interest-item {
+      padding: 0.3rem 0.7rem;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+    }
+    .lang-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .lang-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: var(--ink-2);
+    }
+    .lang-dots { display: flex; gap: 3px; }
+    .lang-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .lang-dot.filled { background: var(--accent); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--ink);
+      color: #fff;
+      padding: 5rem 0;
+    }
+    #contact .section-label { color: rgba(255,255,255,0.5); }
+    #contact .section-label::before { background: rgba(255,255,255,0.3); }
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .contact-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 420px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .contact-link.email {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .contact-link.email:hover { opacity: 0.88; }
+    .contact-link.social {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8);
+    }
+    .contact-link.social:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.4);
+    }
+    .contact-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin: 3rem 0 2rem;
+    }
+    .contact-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 680px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 56px; left: 0; right: 0;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem;
+        gap: 0.25rem;
+      }
+      .nav-hamburger { display: flex; }
+      section { padding: 3.5rem 0; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .edu-card { grid-template-columns: 1fr; }
+      .edu-gpa { text-align: left; }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      #hero { padding-top: 6rem; }
+    }
+
+    /* ── SVG ICONS (inline) ── */
+    .icon-arrow { display:inline-block; transform: rotate(-45deg); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-name">Ritul</a>
+  <div class="nav-links" id="nav-links">
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#education" class="nav-link">Education</a>
+    <a href="#contact" class="nav-cta">Say hello →</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner reveal">
+      <div class="hero-eyebrow">Available for opportunities · VIT Chennai</div>
+      <div>
+        <div class="hero-name">Ritul
+          <span class="hero-name-underline"></span>
+        </div>
+      </div>
+      <div class="hero-role">Full-Stack Developer &amp; Creative Builder</div>
+      <p class="hero-bio">
+        Computer Science student at VIT Chennai crafting full-stack web apps, embedded systems, and tools people actually use. I bring a rare mix of engineering precision and design sensibility — whether that's wiring up sensor networks or painting murals.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">See my work ↓</a>
+        <a href="https://github.com/Ritulx" target="_blank" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/ritul123" target="_blank" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">9.2</div>
+          <div class="stat-label">GPA at VIT</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Live projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">150+</div>
+          <div class="stat-label">People impacted</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-tags">
+          <span class="skill-tag featured">React.js</span>
+          <span class="skill-tag featured">JavaScript</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">Bootstrap</span>
+          <span class="skill-tag">jQuery</span>
+          <span class="skill-tag">UI/UX</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Backend</div>
+        <div class="skill-tags">
+          <span class="skill-tag featured">Node.js</span>
+          <span class="skill-tag featured">Express.js</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Data & Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag featured">MySQL</span>
+          <span class="skill-tag">C / C++</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag featured">Git / GitHub</span>
+          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">Cloudinary</span>
+          <span class="skill-tag">JWT</span>
+          <span class="skill-tag">SocketIO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Projects</div>
+
+    <!-- Paletto -->
+    <div class="project-card featured-project reveal" style="margin-bottom:1.25rem;">
+      <div class="featured-badge">✦ Latest Build</div>
+      <div class="project-header">
+        <div class="project-name">Paletto — Color Palette Generator</div>
+        <div class="project-links">
+          <a href="https://color-palette-generator-theta-vert.vercel.app/" target="_blank" class="project-link live">Live ↗</a>
+        </div>
+      </div>
+      <div class="project-date">June 2026</div>
+      <p class="project-desc">
+        A free, instant color palette generator for designers and developers. Pick a base color and generate harmonious schemes using real color theory — or extract palettes from images and export directly to CSS, Tailwind, or JSON.
+      </p>
+      <ul class="project-highlights">
+        <li>Three generation modes: color picker with 6 harmony schemes, image extraction via canvas pixel analysis, and mood-based random generation</li>
+        <li>Live UI preview renders the palette in a simulated interface so you see real-world contrast before committing</li>
+        <li>One-click export to CSS variables, Tailwind config, hex list, or JSON — drops straight into any project</li>
+      </ul>
+      <div class="tech-stack">
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">Vanilla JS</span>
+        <span class="tech-tag">Canvas API</span>
+        <span class="tech-tag">HSL Color Math</span>
+        <span class="tech-tag">Vercel</span>
+      </div>
+    </div>
+
+    <!-- BeamGuard -->
+    <div class="project-card reveal" style="margin-bottom:1.25rem;">
+      <div class="project-header">
+        <div class="project-name">BeamGuard — Structural Health Monitor</div>
+        <div class="project-links">
+          <a href="https://github.com/Ritulx" target="_blank" class="project-link source">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-date">January 2026 · Chennai</div>
+      <p class="project-desc">
+        A real-time structural health monitoring system built on ESP32 + ADXL345 sensors that brings commercial-grade anomaly detection to a ₹1,200 hardware budget — a 40× cost reduction over commercial alternatives.
+      </p>
+      <ul class="project-highlights">
+        <li>Processes 100+ data points/sec using an on-device ML pipeline (Z-score via Welford's algorithm + Isolation Forest) for vibration and corrosion failure classification</li>
+        <li>Self-hosted Flask/SocketIO web dashboard with live graphs, CSV export, and a 0–100 Structural Health Index</li>
+        <li>Integrates 4 sensor APIs and serves real-time data over WebSocket to connected clients</li>
+      </ul>
+      <div class="tech-stack">
+        <span class="tech-tag">C++</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Flask</span>
+        <span class="tech-tag">SocketIO</span>
+        <span class="tech-tag">Scikit-learn</span>
+        <span class="tech-tag">ESP32</span>
+        <span class="tech-tag">ADXL345</span>
+        <span class="tech-tag">REST API</span>
+      </div>
+    </div>
+
+    <!-- HireCraft -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-name">HireCraft — Full-Stack Job Portal</div>
+        <div class="project-links">
+          <a href="https://job-portal-mu-vert.vercel.app/" target="_blank" class="project-link live">Live ↗</a>
+          <a href="https://github.com/Ritulx" target="_blank" class="project-link source">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-date">February 2026 · Chennai</div>
+      <p class="project-desc">
+        A multi-role job portal connecting students and recruiters, with separate authenticated flows for students, recruiters, and admins. Iterated on UX with feedback from 10 real users.
+      </p>
+      <ul class="project-highlights">
+        <li>Three distinct user roles (student, recruiter, admin) with role-based access control and JWT cookie-based authentication</li>
+        <li>Cloudinary API integration for resume and photo uploads; full RESTful backend built in Express.js + MySQL</li>
+        <li>Iterated UI based on feedback from 10 students, improving form UX and application tracking</li>
+      </ul>
+      <div class="tech-stack">
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Express.js</span>
+        <span class="tech-tag">MySQL</span>
+        <span class="tech-tag">JWT</span>
+        <span class="tech-tag">Cloudinary</span>
+        <span class="tech-tag">Bootstrap</span>
+        <span class="tech-tag">Vercel</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Experience &amp; Leadership</div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-period">Internship</div>
+          <div class="timeline-org">InAmigos Foundation</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-role">Web Development Intern</div>
+          <div class="timeline-loc">Ranchi, Jharkhand</div>
+          <ul class="timeline-bullets">
+            <li>Built 7 production webpages for the foundation's education and business departments</li>
+            <li>Engaged 12 donors and contributed to fundraising efforts for the NGO's welfare programs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-period">Sep 2025 – Present</div>
+          <div class="timeline-org">Fine Arts Club</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-role">Member — VIT Chennai</div>
+          <div class="timeline-loc">Chennai, Tamil Nadu</div>
+          <ul class="timeline-bullets">
+            <li>Led a team of 10 to conceptualise and execute creative events engaging 150+ participants end-to-end</li>
+            <li>Produced commissioned artwork for a drama performance represented at IIT Bombay</li>
+            <li>Collaborated with a 20-member team to complete a large-scale mural on the Academic Block within 10 days</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-period">Apr 2025 – Feb 2026</div>
+          <div class="timeline-org">Android Club</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-role">Operations Member — VIT Chennai</div>
+          <div class="timeline-loc">Chennai, Tamil Nadu</div>
+          <ul class="timeline-bullets">
+            <li>Designed challenge events (This or That, Guess the Logo) for club expos, driving participant engagement</li>
+            <li>Created artwork and visual materials for club expos and exhibitions</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Education</div>
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">B.Tech in Computer Science &amp; Engineering</div>
+        <div class="edu-school">Vellore Institute of Technology, Chennai</div>
+        <div class="edu-meta">Expected July 2028 &nbsp;·&nbsp; Fine Arts Club member</div>
+        <div class="coursework-tags">
+          <span class="course-tag">Web Programming</span>
+          <span class="course-tag">Data Structures &amp; Algorithms</span>
+          <span class="course-tag">Database Management</span>
+          <span class="course-tag">OOP</span>
+          <span class="course-tag">Operating Systems</span>
+        </div>
+      </div>
+      <div class="edu-gpa">
+        <div class="gpa-num">9.2</div>
+        <div class="gpa-label">GPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <div class="about-card-title">Interests</div>
+        <div class="interest-list">
+          <span class="interest-item">🎨 Painting</span>
+          <span class="interest-item">✏️ Sketching</span>
+          <span class="interest-item">📔 Journaling</span>
+          <span class="interest-item">🎵 Singing</span>
+          <span class="interest-item">🍳 Cooking experiments</span>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">Languages</div>
+        <div class="lang-list">
+          <div class="lang-item">
+            <span>English</span>
+            <div class="lang-dots">
+              <div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+            </div>
+          </div>
+          <div class="lang-item">
+            <span>Hindi</span>
+            <div class="lang-dots">
+              <div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+            </div>
+          </div>
+          <div class="lang-item">
+            <span>Japanese</span>
+            <div class="lang-dots">
+              <div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot"></div><div class="lang-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-card" style="grid-column: 1 / -1;">
+        <div class="about-card-title">Soft skills</div>
+        <p>Team collaboration · Analytical thinking · Problem-solving · Event coordination · Adaptability</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <div class="contact-heading reveal">
+      Let's build<br/>something together.
+    </div>
+    <p class="contact-sub reveal">
+      Open to internships, freelance projects, and interesting collaborations. I reply to every message.
+    </p>
+    <div class="contact-links reveal">
+      <a href="mailto:ritul042005@gmail.com" class="contact-link email">
+        ✉ ritul042005@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/ritul123" target="_blank" class="contact-link social">
+        LinkedIn ↗
+      </a>
+      <a href="https://github.com/Ritulx" target="_blank" class="contact-link social">
+        GitHub ↗
+      </a>
+    </div>
+    <hr class="contact-divider" />
+    <div class="contact-footer">
+      <span>© 2026 Ritul · Built with care</span>
+      <span>Chennai, Tamil Nadu · ritul042005@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => io.observe(el));
+
+// Stagger project cards
+document.querySelectorAll('.project-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 80) + 'ms';
+});
+
+// Mobile nav
+function toggleNav() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+document.querySelectorAll('.nav-link, .nav-cta').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+});
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--ink)' : '';
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
